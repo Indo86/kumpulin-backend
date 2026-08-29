@@ -3,4 +3,7 @@ node_modules/
 dist/
 coverage/
 cookies*.txt
-src/generated/prisma/
+src/generated/prisma/'
+.windsurf/
+.claude/
+.agents/
