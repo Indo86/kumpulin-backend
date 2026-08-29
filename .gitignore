@@ -1,0 +1,6 @@
+.env
+node_modules/
+dist/
+coverage/
+cookies*.txt
+src/generated/prisma/
