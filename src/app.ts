@@ -8,6 +8,7 @@ import eventRouter from "./modules/events/event.route.js"
 import registrationRouter from "./modules/registrations/registration.route.js"
 import notificationRouter from "./modules/notifications/notification.route.js"
 import { categoryRouter, tagRouter } from "./modules/taxonomy/taxonomy.route.js"
+import userRouter from "./modules/users/user.route.js"
 import { errorMiddleware } from "./middleware/error.middleware.js"
 import cookieParser from "cookie-parser"
 const app = express()
@@ -37,6 +38,7 @@ app.use("/events", registrationRouter)
 app.use("/notifications", notificationRouter)
 app.use("/categories", categoryRouter)
 app.use("/tags", tagRouter)
+app.use("/users", userRouter)
 
 app.get("/health", (_req, res) =>{
   res.status(200).json({
