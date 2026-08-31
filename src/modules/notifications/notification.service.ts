@@ -13,6 +13,7 @@ const notificationInclude = {
       title: true,
       status: true,
       startAt: true,
+      imageUrl: true,
     },
   },
   createdByUser: {
