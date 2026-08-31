@@ -167,6 +167,30 @@ export async function getEventDetail(eventId: string) {
   return formatEvent(event);
 }
 
+// Unlike getEventDetail (public), this does not filter by status — an
+// organizer must be able to load their own DRAFT/CANCELLED events (e.g. to
+// edit a draft), which the public detail endpoint intentionally hides.
+export async function getOwnEventDetail(eventId: string, organizerId: string) {
+  const event = await prisma.event.findUnique({
+    where: { id: eventId },
+    include: eventInclude,
+  });
+
+  if (!event) {
+    throw new AppError(404, "EVENT_NOT_FOUND", "Event not found");
+  }
+
+  if (event.organizerId !== organizerId) {
+    throw new AppError(
+      403,
+      "FORBIDDEN",
+      "Only the event organizer can view this event",
+    );
+  }
+
+  return formatEvent(event);
+}
+
 export async function updateOwnEvent(
   eventId: string,
   organizerId: string,

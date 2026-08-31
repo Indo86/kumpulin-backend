@@ -244,6 +244,30 @@ export async function cancelOwnRegistration(
   });
 }
 
+// Read-only lookup, so no transaction/isolation is needed — unlike
+// register/cancel, there is no capacity decision to protect from
+// concurrent writers here, only a status to report back.
+export async function getMyRegistration(eventId: string, userId: string) {
+  const event = await prisma.event.findUnique({
+    where: { id: eventId },
+    select: { id: true },
+  });
+
+  if (!event) {
+    throw new AppError(404, "EVENT_NOT_FOUND", "Event not found");
+  }
+
+  // Intentionally not filtered by status: a CANCELLED row must still be
+  // returned (not treated as null) so the frontend can tell "never
+  // registered" apart from "registered, then cancelled" — the latter is
+  // eligible to re-register onto the same row.
+  return prisma.registration.findUnique({
+    where: {
+      eventId_userId: { eventId, userId },
+    },
+  });
+}
+
 async function requireOrganizer(eventId: string, organizerId: string) {
   const event = await prisma.event.findUnique({
     where: { id: eventId },

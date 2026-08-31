@@ -3,6 +3,7 @@ import { authMiddleware } from "../auth/auth.midlleware.js";
 import {
   cancelOwnRegistrationController,
   checkInRegistrationController,
+  getMyRegistrationController,
   listEventRegistrationsController,
   registerForEventController,
 } from "./registration.controller.js";
@@ -18,6 +19,11 @@ registrationRouter.post(
   "/:eventId/registration/cancel",
   authMiddleware,
   cancelOwnRegistrationController,
+);
+registrationRouter.get(
+  "/:eventId/registration/me",
+  authMiddleware,
+  getMyRegistrationController,
 );
 registrationRouter.get(
   "/:eventId/registrations",

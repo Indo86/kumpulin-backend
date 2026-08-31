@@ -9,6 +9,7 @@ import {
 import {
   cancelOwnRegistration,
   checkInRegistration,
+  getMyRegistration,
   listEventRegistrations,
   registerForEvent,
 } from "./registration.service.js";
@@ -38,6 +39,17 @@ export async function cancelOwnRegistrationController(
   const result = await cancelOwnRegistration(eventId, user.id);
 
   return res.status(200).json({ success: true, data: result });
+}
+
+export async function getMyRegistrationController(req: Request, res: Response) {
+  const user = requireAuthenticatedUser(req);
+  const { eventId } = registrationEventParamSchema.parse(req.params);
+  const registration = await getMyRegistration(eventId, user.id);
+
+  // `registration` is `null` when the user has never registered for this
+  // event — that's a normal application state, not an error, so it's a 200
+  // with `data: null` rather than a 404.
+  return res.status(200).json({ success: true, data: registration });
 }
 
 export async function listEventRegistrationsController(

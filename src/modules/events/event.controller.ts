@@ -12,6 +12,7 @@ import {
   cancelOwnEvent,
   createEvent,
   getEventDetail,
+  getOwnEventDetail,
   listMyEvents,
   listPublicEvents,
   publishOwnEvent,
@@ -37,6 +38,14 @@ export async function createEventController(req: Request, res: Response) {
 export async function getEventDetailController(req: Request, res: Response) {
   const { eventId } = eventIdParamSchema.parse(req.params);
   const event = await getEventDetail(eventId);
+
+  return res.status(200).json({ success: true, data: event });
+}
+
+export async function getOwnEventDetailController(req: Request, res: Response) {
+  const user = requireAuthenticatedUser(req);
+  const { eventId } = eventIdParamSchema.parse(req.params);
+  const event = await getOwnEventDetail(eventId, user.id);
 
   return res.status(200).json({ success: true, data: event });
 }

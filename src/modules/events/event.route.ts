@@ -5,6 +5,7 @@ import {
   cancelOwnEventController,
   createEventController,
   getEventDetailController,
+  getOwnEventDetailController,
   listMyEventsController,
   listPublicEventsController,
   publishOwnEventController,
@@ -23,6 +24,9 @@ eventRouter.post(
   authMiddleware,
   createEventAnnouncementController,
 );
+// Organizer-scoped detail — unlike GET /:eventId (public), this is not
+// filtered to PUBLISHED/COMPLETED, so an owner can load a DRAFT to edit it.
+eventRouter.get("/:eventId/mine", authMiddleware, getOwnEventDetailController);
 eventRouter.patch("/:eventId", authMiddleware, updateOwnEventController);
 eventRouter.get("/:eventId", getEventDetailController);
 
